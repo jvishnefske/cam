@@ -7,8 +7,9 @@
     <link rel="stylesheet" href="/cam/style-f095b5718db5f612.css" integrity="sha384-FsN+92WDHq5ZgZYChfjyAXJs1bNN+SCHzH3hS2/pIq102vGzBXw2jBi61xJJyk/S"/>
     
 <script type="module">
-import init, * as bindings from '/cam/combined-frontend-4916b87176eab7f6.js';
-const wasm = await init({ module_or_path: '/cam/combined-frontend-4916b87176eab7f6_bg.wasm' });
+import init, * as bindings from '/cam/combined-frontend-dee9d5d3990ae504.js';
+
+const wasm = await init({ module_or_path: '/cam/combined-frontend-ded9d0c68ccd628a_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -17,6 +18,6 @@ window.wasmBindings = bindings;
 dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
-<link rel="modulepreload" href="/cam/combined-frontend-4916b87176eab7f6.js" crossorigin="anonymous" integrity="sha384-AY+yCsPdp6xCxuBCQQlrf0iyKA+cfbnaSZ/dIpgRVFNG9Gw+x90xC0O0wvKpQmH2"><link rel="preload" href="/cam/combined-frontend-4916b87176eab7f6_bg.wasm" crossorigin="anonymous" integrity="sha384-it3H+r8Hkzxa4kcP3zcJuPocx+TOTivoqmlTGh10dCobcP4KeTdBwYohwUkK2LBZ" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/cam/combined-frontend-dee9d5d3990ae504.js" crossorigin="anonymous" integrity="sha384-2Jwo4q5WaF31aUjnABM50BGmTo/xg6tQxR0XqSMt9J8ECx5+iPWgw31+CCpDRDGe"><link rel="preload" href="/cam/combined-frontend-ded9d0c68ccd628a_bg.wasm" crossorigin="anonymous" integrity="sha384-vPeY/qgFuX8zkTW/gmE5fLLI2e0/jE1YolkwcYzL57BL5D/SIjgnSwmnuEDHvAhB" as="fetch" type="application/wasm"></head>
 <body></body>
 </html>
