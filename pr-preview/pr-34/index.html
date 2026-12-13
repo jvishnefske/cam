@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>MCU Control Panel</title>
+    <link rel="stylesheet" href="/cam/pr-preview/pr-34/style-f095b5718db5f612.css" integrity="sha384-FsN+92WDHq5ZgZYChfjyAXJs1bNN+SCHzH3hS2/pIq102vGzBXw2jBi61xJJyk/S"/>
+    
+<script type="module">
+import init, * as bindings from '/cam/pr-preview/pr-34/combined-frontend-dee9d5d3990ae504.js';
+
+const wasm = await init({ module_or_path: '/cam/pr-preview/pr-34/combined-frontend-ded9d0c68ccd628a_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+<link rel="modulepreload" href="/cam/pr-preview/pr-34/combined-frontend-dee9d5d3990ae504.js" crossorigin="anonymous" integrity="sha384-2Jwo4q5WaF31aUjnABM50BGmTo/xg6tQxR0XqSMt9J8ECx5+iPWgw31+CCpDRDGe"><link rel="preload" href="/cam/pr-preview/pr-34/combined-frontend-ded9d0c68ccd628a_bg.wasm" crossorigin="anonymous" integrity="sha384-vPeY/qgFuX8zkTW/gmE5fLLI2e0/jE1YolkwcYzL57BL5D/SIjgnSwmnuEDHvAhB" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>
