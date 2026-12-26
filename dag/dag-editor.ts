@@ -842,4 +842,8 @@ async function init() {
   updateStatus();
 }
 
-init().catch((err: unknown) => { console.error('DAG editor failed to start', err); });
+try {
+  await init();
+} catch (err: unknown) {
+  console.error('DAG editor failed to start', err);
+}

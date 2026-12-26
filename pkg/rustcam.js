@@ -582,7 +582,7 @@ async function __wbg_load(module, imports) {
             throw new Error(`failed to fetch Wasm: ${module.status} ${module.statusText} fetching '${module.url}'`);
         }
         if (typeof WebAssembly.instantiateStreaming !== 'function') {
-            throw new Error('this browser lacks WebAssembly.instantiateStreaming, which loading rustcam_bg.wasm requires');
+            throw new TypeError('this browser lacks WebAssembly.instantiateStreaming, which loading rustcam_bg.wasm requires');
         }
         // Compile straight from the response (served as application/wasm); the bytes are never
         // copied out of the response and re-instantiated by hand.

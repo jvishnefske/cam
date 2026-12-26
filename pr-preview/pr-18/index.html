@@ -218,18 +218,18 @@ canvas { flex: 1; width: 100%; height: 100%; display: block; }
         <p>Drop an <b>.stl</b> or <b>.svg</b> file here<br/>or click to browse</p>
         <div class="filename" id="filename"></div>
       </div>
-      <input aria-label="Model file (.stl or .svg)" type="file" id="file-input" accept=".stl,.svg" hidden/>
+      <input type="file" id="file-input" accept=".stl,.svg" hidden/>
     </section>
     <section>
       <h2>Machine</h2>
-      <select aria-label="Machine" id="machine-type">
+      <select id="machine-type">
         <option value="cnc_mill">CNC Mill</option>
         <option value="laser_cutter">Laser Cutter</option>
       </select>
     </section>
     <section>
       <h2>Strategy</h2>
-      <select aria-label="Strategy" id="strategy">
+      <select id="strategy">
         <option value="contour">Contour (profile cut)</option>
         <option value="pocket">Pocket (area clear)</option>
         <option value="slice">Slice (layer contour)</option>
@@ -241,28 +241,28 @@ canvas { flex: 1; width: 100%; height: 100%; display: block; }
     </section>
     <section>
       <h2>Tool</h2>
-      <label for="tool-type">Tool type</label>
+      <label>Tool type</label>
       <select id="tool-type">
         <option value="end_mill">End Mill</option>
         <option value="ball_end">Ball End</option>
         <option value="face_mill">Face Mill</option>
       </select>
-      <label for="tool-diameter">Tool diameter (mm)</label>
+      <label>Tool diameter (mm)</label>
       <input type="number" id="tool-diameter" value="3.175" step="0.1" min="0.1"/>
       <div id="effective-diameter-row" style="display:none;">
-        <label for="effective-diameter">Effective diameter (mm)</label>
+        <label>Effective diameter (mm)</label>
         <input type="number" id="effective-diameter" value="3.175" step="0.1" min="0.1"/>
       </div>
       <div id="corner-radius-row" style="display:none;">
-        <label for="corner-radius">Corner radius (mm)</label>
+        <label>Corner radius (mm)</label>
         <input type="number" id="corner-radius" value="0" step="0.1" min="0"/>
       </div>
-      <label for="step-over">Step-over (mm)</label>
+      <label>Step-over (mm)</label>
       <input type="number" id="step-over" value="1.5" step="0.1" min="0.1"/>
     </section>
     <section id="zigzag-options" style="display:none;">
       <h2>Zigzag Options</h2>
-      <label for="scan-direction">Scan direction</label>
+      <label>Scan direction</label>
       <select id="scan-direction">
         <option value="x">X (rows along X)</option>
         <option value="y">Y (rows along Y)</option>
@@ -274,31 +274,31 @@ canvas { flex: 1; width: 100%; height: 100%; display: block; }
         <input type="checkbox" id="climb-cut"/>
         Climb cutting
       </label>
-      <label for="perimeter-passes">Number of passes</label>
+      <label>Number of passes</label>
       <input type="number" id="perimeter-passes" value="1" step="1" min="1"/>
     </section>
     <section id="cnc-params">
       <h2>Cutting</h2>
-      <label for="cut-depth">Cut depth (mm, negative)</label>
+      <label>Cut depth (mm, negative)</label>
       <input type="number" id="cut-depth" value="-1" step="0.5"/>
-      <label for="step-down">Step-down per pass (mm)</label>
+      <label>Step-down per pass (mm)</label>
       <input type="number" id="step-down" value="1" step="0.25" min="0.1"/>
-      <label for="feed-rate">Feed rate (mm/min)</label>
+      <label>Feed rate (mm/min)</label>
       <input type="number" id="feed-rate" value="800" step="50" min="1"/>
-      <label for="plunge-rate">Plunge rate (mm/min)</label>
+      <label>Plunge rate (mm/min)</label>
       <input type="number" id="plunge-rate" value="300" step="50" min="1"/>
-      <label for="spindle-speed">Spindle speed (RPM)</label>
+      <label>Spindle speed (RPM)</label>
       <input type="number" id="spindle-speed" value="12000" step="500" min="0"/>
-      <label for="safe-z">Safe Z (mm)</label>
+      <label>Safe Z (mm)</label>
       <input type="number" id="safe-z" value="5" step="1" min="0.5"/>
     </section>
     <section id="laser-params" style="display:none;">
       <h2>Laser</h2>
-      <label for="laser-power">Laser power (%)</label>
+      <label>Laser power (%)</label>
       <input type="number" id="laser-power" value="100" step="5" min="0" max="100"/>
-      <label for="laser-feed-rate">Feed rate (mm/min)</label>
+      <label>Feed rate (mm/min)</label>
       <input type="number" id="laser-feed-rate" value="1000" step="50" min="1"/>
-      <label for="laser-passes">Number of passes</label>
+      <label>Number of passes</label>
       <input type="number" id="laser-passes" value="1" step="1" min="1"/>
       <label>
         <input type="checkbox" id="air-assist"/>
@@ -323,9 +323,9 @@ canvas { flex: 1; width: 100%; height: 100%; display: block; }
       </section>
       <section>
         <h2>Canvas</h2>
-        <label for="grid-snap">Grid snap (mm)</label>
+        <label>Grid snap (mm)</label>
         <input type="number" id="grid-snap" value="1" step="0.5" min="0"/>
-        <label for="canvas-size">Canvas size (mm)</label>
+        <label>Canvas size (mm)</label>
         <input type="number" id="canvas-size" value="100" step="10" min="10"/>
       </section>
       <section>
@@ -371,14 +371,14 @@ canvas { flex: 1; width: 100%; height: 100%; display: block; }
           <button class="btn btn-primary btn-sm" id="df-play" style="flex:1">Play</button>
           <button class="btn btn-secondary btn-sm" id="df-reset" style="flex:1">Reset</button>
         </div>
-        <label for="df-dt">Time step (s)</label>
+        <label>Time step (s)</label>
         <input type="number" id="df-dt" value="0.01" step="0.001" min="0.0001"/>
-        <label for="df-speed">Speed multiplier</label>
+        <label>Speed multiplier</label>
         <input type="number" id="df-speed" value="1" step="0.5" min="0"/>
       </section>
       <section>
         <h2>Batch (Non-realtime)</h2>
-        <label for="df-batch-steps">Steps</label>
+        <label>Steps</label>
         <input type="number" id="df-batch-steps" value="100" step="10" min="1"/>
         <button class="btn btn-secondary" id="df-batch" style="margin-top:4px;width:100%">Run Batch</button>
       </section>
@@ -415,7 +415,7 @@ canvas { flex: 1; width: 100%; height: 100%; display: block; }
         <button class="btn btn-sm btn-secondary" id="copy-btn">Copy</button>
         <button class="btn btn-sm btn-secondary" id="download-btn">Download .nc</button>
       </div>
-      <textarea aria-label="Generated G-code" id="gcode-output" readonly placeholder="G-code will appear here after generation..."></textarea>
+      <textarea id="gcode-output" readonly placeholder="G-code will appear here after generation..."></textarea>
     </div>
 
     <!-- Simulation tab -->
@@ -426,9 +426,9 @@ canvas { flex: 1; width: 100%; height: 100%; display: block; }
       <div class="sim-controls">
         <button class="btn btn-sm btn-secondary" id="sim-play">Play</button>
         <button class="btn btn-sm btn-secondary" id="sim-reset">Reset</button>
-        <label for="sim-speed" style="margin:0;font-size:11px;min-width:50px">Speed</label>
+        <label style="margin:0;font-size:11px;min-width:50px">Speed</label>
         <input type="range" id="sim-speed" min="1" max="200" value="50" style="width:80px;flex:0 0 80px"/>
-        <input aria-label="Simulation position" type="range" class="scrubber" id="sim-scrub" min="0" max="1" step="0.001" value="0"/>
+        <input type="range" class="scrubber" id="sim-scrub" min="0" max="1" step="0.001" value="0"/>
         <div class="sim-info" id="sim-info">0 / 0</div>
       </div>
     </div>
