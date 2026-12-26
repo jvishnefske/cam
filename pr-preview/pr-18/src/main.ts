@@ -96,4 +96,4 @@ async function boot(): Promise<void> {
   }
 }
 
-boot();
+boot().catch((err: unknown) => { console.error('Startup failed', err); });

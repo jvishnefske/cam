@@ -778,7 +778,7 @@ function toggleHwPanel() {
   panel.style.display = visible ? 'none' : 'block';
   document.getElementById('btn-hw')!.classList.toggle('active', !visible);
   if (!visible) {
-    fetchChannels();
+    fetchChannels().catch((err: unknown) => { console.error('Channel refresh failed', err); });
     renderHwPanel();
   }
 }
@@ -837,9 +837,9 @@ async function init() {
   });
 
   loadSavedState();
-  fetchChannels();
+  fetchChannels().catch((err: unknown) => { console.error('Channel refresh failed', err); });
   render();
   updateStatus();
 }
 
-init();
+init().catch((err: unknown) => { console.error('DAG editor failed to start', err); });

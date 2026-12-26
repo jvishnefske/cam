@@ -124,6 +124,10 @@ function handleFile(file: File): void {
       filenameEl.textContent = file.name;
       generateBtn.disabled = !wasmReady;
       tryPreview();
+    }).catch((err: unknown) => {
+      console.error('Failed to read ' + file.name, err);
+      statusEl.textContent = 'Failed to read ' + file.name;
+      statusEl.className = 'text-xs mt-2 min-h-4 text-danger';
     });
   } else if (ext === 'svg') {
     fileType = 'svg';
@@ -132,6 +136,10 @@ function handleFile(file: File): void {
       filenameEl.textContent = file.name;
       generateBtn.disabled = !wasmReady;
       tryPreview();
+    }).catch((err: unknown) => {
+      console.error('Failed to read ' + file.name, err);
+      statusEl.textContent = 'Failed to read ' + file.name;
+      statusEl.className = 'text-xs mt-2 min-h-4 text-danger';
     });
   } else {
     statusEl.textContent = 'Unsupported file type: .' + ext;
@@ -354,6 +362,10 @@ copyBtn.addEventListener('click', () => {
   navigator.clipboard.writeText(gcodeOut.value).then(() => {
     copyBtn.textContent = 'Copied!';
     setTimeout(() => copyBtn.textContent = 'Copy', 1500);
+  }).catch((err: unknown) => {
+    console.error('Copy to clipboard failed', err);
+    copyBtn.textContent = 'Copy failed';
+    setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
   });
 });
 downloadBtn.addEventListener('click', () => {
