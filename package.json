@@ -1,0 +1,16 @@
+{
+  "name": "cam-pages",
+  "private": true,
+  "type": "module",
+  "description": "Tests of the RustCAM pages deployed here from jvishnefske/webCAM",
+  "scripts": {
+    "test": "vitest run",
+    "coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "jsdom": "^27.4.0",
+    "vitest": "^5.1.2"
+  }
+}
