@@ -321,7 +321,8 @@ function setupInteraction() {
         if (destNode) {
           pushUndo();
           if (port === 0) {
-            if (destNode.src !== undefined) destNode.src = connectMode.nodeId;
+            // Output and publish nodes read their value from `src`, the others from `a`.
+            if (destNode.op === 'output' || destNode.op === 'publish') destNode.src = connectMode.nodeId;
             else destNode.a = connectMode.nodeId;
           } else {
             destNode.b = connectMode.nodeId;
