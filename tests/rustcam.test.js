@@ -2,31 +2,9 @@
 // run against its real wasm.
 import fs from 'node:fs';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { importSiteFile } from './helpers.js';
+import { boxStl, importSiteFile } from './helpers.js';
 
 const square = '<svg xmlns="http://www.w3.org/2000/svg" width="10mm" height="10mm" viewBox="0 0 10 10"><rect x="1" y="1" width="8" height="8"/></svg>';
-
-/** A binary STL of an axis-aligned box from the origin to (x, y, z). */
-function boxStl(x, y, z) {
-  const v = (a, b, c) => [a ? x : 0, b ? y : 0, c ? z : 0];
-  const quads = [
-    [v(0, 0, 0), v(0, 1, 0), v(1, 1, 0), v(1, 0, 0)],
-    [v(0, 0, 1), v(1, 0, 1), v(1, 1, 1), v(0, 1, 1)],
-    [v(0, 0, 0), v(1, 0, 0), v(1, 0, 1), v(0, 0, 1)],
-    [v(0, 1, 0), v(0, 1, 1), v(1, 1, 1), v(1, 1, 0)],
-    [v(0, 0, 0), v(0, 0, 1), v(0, 1, 1), v(0, 1, 0)],
-    [v(1, 0, 0), v(1, 1, 0), v(1, 1, 1), v(1, 0, 1)],
-  ];
-  const tris = quads.flatMap(([a, b, c, d]) => [[a, b, c], [a, c, d]]);
-  const buf = new ArrayBuffer(84 + tris.length * 50);
-  const view = new DataView(buf);
-  view.setUint32(80, tris.length, true);
-  tris.forEach((tri, i) => {
-    const at = 84 + i * 50 + 12; // normal left as zero
-    tri.flat().forEach((coord, j) => view.setFloat32(at + j * 4, coord, true));
-  });
-  return new Uint8Array(buf);
-}
 
 let cam;
 
@@ -193,6 +171,16 @@ describe('loading the wasm the way the page does', () => {
     await expect(
       glue.default({ module_or_path: new Response(bytes(), { headers: { 'Content-Type': 'text/plain' } }) }),
     ).rejects.toThrow();
+    // Without streaming compilation there is no way to load from a response.
+    const { instantiateStreaming } = WebAssembly;
+    WebAssembly.instantiateStreaming = undefined;
+    try {
+      await expect(
+        glue.default({ module_or_path: new Response(bytes(), { headers: { 'Content-Type': 'application/wasm' } }) }),
+      ).rejects.toThrow('this browser lacks WebAssembly.instantiateStreaming');
+    } finally {
+      WebAssembly.instantiateStreaming = instantiateStreaming;
+    }
     // A failed attempt doesn't stick: the next one can still succeed.
     await glue.default({ module_or_path: bytes() });
     expect(glue.default_config('cnc_mill')).toContain('tool_diameter');

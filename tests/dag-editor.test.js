@@ -128,6 +128,14 @@ describe.each(Object.keys(editors))('%s', (file) => {
     expect(text('st-result')).toBe('WASM not loaded');
   });
 
+  it('reports that it cannot start on a page without its markup', async () => {
+    document.body.innerHTML = '<p>No editor here</p>';
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await start();
+    expect(error).toHaveBeenCalledWith('DAG editor failed to start', expect.any(TypeError));
+    expect(document.body.textContent).toBe('No editor here');
+  });
+
   it('adds one node of each kind from the toolbar', async () => {
     await start();
     for (const op of ['const', 'input', 'output', 'add', 'mul', 'sub', 'div', 'pow', 'neg', 'relu', 'sub_ps', 'pub_ps']) add(op);
@@ -327,6 +335,59 @@ describe.each(Object.keys(editors))('%s', (file) => {
     await vi.advanceTimersByTimeAsync(1000);
     expect(fetchMock.mock.calls.filter(([url]) => url === '/api/tick')).toHaveLength(2);
     expect($('btn-autotick').classList.contains('active')).toBe(false);
+  });
+
+  it('keeps the known channels when a refresh is refused or lists none', async () => {
+    await start();
+    add('input');
+    const channels = () => {
+      select(0);
+      return [...$('insp-body').querySelector('select').options].map((o) => o.value);
+    };
+    expect(channels()).toEqual(['', 'adc0', 'adc1']);
+    $('hw-panel').style.display = 'none';
+    fetchMock.mockImplementation(() => reply(503, {}));
+    $('btn-hw').click();
+    await flush();
+    expect(channels()).toEqual(['', 'adc0', 'adc1']);
+    $('btn-hw').click();
+    fetchMock.mockImplementation(() => reply(200, {}));
+    $('btn-hw').click();
+    await flush();
+    expect(channels()).toEqual(['', 'adc0', 'adc1']);
+  });
+
+  it('shows unevaluated inputs and outputs on the hardware panel', async () => {
+    await start();
+    add('input'); add('output');
+    select(0);
+    change($('insp-body').querySelector('select'), 'adc1');
+    connect(0, 1);
+    $('hw-panel').style.display = 'none';
+    $('btn-hw').click();
+    expect(text('hw-body')).toBe(' IN:adc1=?  OUT:out_1=?');
+  });
+
+  it('unlinks a deleted node from the second input it fed', async () => {
+    await start();
+    add('const'); add('const'); add('sub');
+    connect(0, 2, 0); connect(1, 2, 1);
+    expect(document.querySelectorAll('#canvas line')).toHaveLength(2);
+    select(1);
+    key('Delete');
+    expect(text('st-nodes')).toBe('Nodes: 2');
+    expect(document.querySelectorAll('#canvas line')).toHaveLength(1);
+    // Nothing is selected any more, so a second Delete removes nothing.
+    key('Delete');
+    expect(text('st-nodes')).toBe('Nodes: 2');
+  });
+
+  it('keeps the last 50 edits for undo', async () => {
+    await start();
+    for (let i = 0; i < 55; i++) add('const');
+    expect(text('st-nodes')).toBe('Nodes: 55');
+    for (let i = 0; i < 60; i++) key('z', { ctrlKey: true });
+    expect(text('st-nodes')).toBe('Nodes: 5');
   });
 
   it('keeps going when the channel list or debug switch cannot be reached', async () => {
