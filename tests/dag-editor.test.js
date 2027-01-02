@@ -53,7 +53,11 @@ vi.mock('../pkg/rustcam.js', () => ({
 }));
 
 const page = fs.readFileSync('dag/index.html', 'utf8');
-const body = /<body>([\s\S]*)<\/body>/.exec(page)[1].replace(/<script[\s\S]*?<\/script>/g, '');
+// Parse the page with the DOM instead of regular expressions, then drop its scripts: the tests import
+// the editor module themselves.
+const parsedPage = new DOMParser().parseFromString(page, 'text/html');
+parsedPage.querySelectorAll('script').forEach((script) => script.remove());
+const body = parsedPage.body.innerHTML;
 
 const editors = {
   'dag-editor.ts': () => import('../dag/dag-editor.ts'),
